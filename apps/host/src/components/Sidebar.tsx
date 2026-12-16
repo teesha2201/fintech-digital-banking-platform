@@ -24,6 +24,7 @@ function Sidebar({ isOpen, closeSidebar }: SidebarProps) {
     md:sticky md:top-0 md:translate-x-0
     ${isOpen ? "translate-x-0" : "-translate-x-full"}
   `;
+  
 
   // Overlay styles
   const overlayClasses = `

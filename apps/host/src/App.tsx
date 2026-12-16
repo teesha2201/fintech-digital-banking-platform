@@ -22,17 +22,28 @@ function App() {
     setIsSidebarOpen(false);
   };
 
+  // const appLayoutClasses = `
+  //   flex min-h-screen w-full bg-slate-100
+  // `;
+
+  // const mainContentClasses = `
+  //   min-w-0 flex-1
+  // `;
+
+  // const pageContentClasses = `
+  //   p-4 md:p-6
+  // `;
   const appLayoutClasses = `
-    flex min-h-screen w-full bg-slate-100
-  `;
+  flex h-screen w-full overflow-hidden bg-slate-100
+`;
 
-  const mainContentClasses = `
-    min-w-0 flex-1
-  `;
+const mainContentClasses = `
+  flex min-w-0 flex-1 flex-col overflow-hidden
+`;
 
-  const pageContentClasses = `
-    p-4 md:p-6
-  `;
+const pageContentClasses = `
+  flex-1 overflow-y-auto p-4 md:p-6
+`;
 
   return (
     <BrowserRouter>
