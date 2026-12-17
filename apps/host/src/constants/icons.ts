@@ -13,6 +13,7 @@ import {
   FiSearch,
 
   // Dashboard icons
+  
   FiDollarSign,
   FiTrendingUp,
   FiTrendingDown,
@@ -21,6 +22,9 @@ import {
   FiArrowUpRight,
   FiHome,
 } from "react-icons/fi";
+import { TbCurrencyRupee } from "react-icons/tb";
+
+
 
 // Sidebar related icons
 export const sidebarIcons = {
@@ -48,10 +52,16 @@ export const commonIcons = {
   Home: FiHome,
   ArrowUpRight: FiArrowUpRight,
   ArrowDownLeft: FiArrowDownLeft,
+  Close: FiX,
 };
 export const dashboardIcons = {
-  TotalBalance: FiDollarSign,
+  TotalBalance: TbCurrencyRupee,
   MonthlyIncome: FiTrendingUp,
   MonthlyExpenses: FiTrendingDown,
   ActiveAccounts: FiUsers,
+};
+export const accountIcons = {
+  TotalBalance: TbCurrencyRupee,
+  Savings: FiCreditCard,
+  Current: FiBriefcase,
 };
