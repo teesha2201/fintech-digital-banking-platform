@@ -4,6 +4,7 @@ import AccountSummaryCard from "../components/common/AccountSummaryCard";
 import { accountIcons, commonIcons } from "../constants/icons";
 import BankAccountCard from "../components/common/BankAccountCard";
 
+const { Plus } = commonIcons;
 
 const accountFormFields = [
   {
@@ -201,14 +202,11 @@ function Accounts() {
 
   const pageClasses = "space-y-6";
 
-  const headingClasses =
-    "text-2xl font-bold text-slate-800";
+  const headingClasses ="text-2xl font-bold text-slate-800";
 
-  const subtitleClasses =
-    "mt-1 text-sm text-slate-500";
+  const subtitleClasses ="mt-1 text-sm text-slate-500";
 
-  const buttonClasses =
-    "rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-700";
+  const buttonClasses =`flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-700`;
 
   const modalHeadingClasses = "text-xl font-bold text-slate-800";
 
@@ -364,7 +362,8 @@ function Accounts() {
           }}
           className={buttonClasses}
         >
-          + Add Account
+           <Plus size={18} /> 
+           <span>Add Account</span>
         </button>
       </div>
 
