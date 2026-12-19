@@ -21,6 +21,10 @@ import {
   FiArrowDownLeft,
   FiArrowUpRight,
   FiHome,
+  FiPlus,
+  FiCheckCircle,
+  FiClock,
+  FiXCircle
 } from "react-icons/fi";
 import { TbCurrencyRupee } from "react-icons/tb";
 
@@ -53,6 +57,7 @@ export const commonIcons = {
   ArrowUpRight: FiArrowUpRight,
   ArrowDownLeft: FiArrowDownLeft,
   Close: FiX,
+  Plus: FiPlus,
 };
 export const dashboardIcons = {
   TotalBalance: TbCurrencyRupee,
@@ -64,4 +69,10 @@ export const accountIcons = {
   TotalBalance: TbCurrencyRupee,
   Savings: FiCreditCard,
   Current: FiBriefcase,
+};
+export const paymentIcons = {
+  TotalPayments: TbCurrencyRupee,
+  Successful: FiCheckCircle,
+  Pending: FiClock,
+  Failed: FiXCircle,
 };
