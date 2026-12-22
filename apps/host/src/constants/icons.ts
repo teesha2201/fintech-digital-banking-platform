@@ -13,8 +13,6 @@ import {
   FiSearch,
 
   // Dashboard icons
-  
-  FiDollarSign,
   FiTrendingUp,
   FiTrendingDown,
   FiUsers,
@@ -24,10 +22,11 @@ import {
   FiPlus,
   FiCheckCircle,
   FiClock,
-  FiXCircle
+  FiXCircle,
+  FiSlash,
+  
 } from "react-icons/fi";
 import { TbCurrencyRupee } from "react-icons/tb";
-
 
 
 // Sidebar related icons
@@ -75,4 +74,10 @@ export const paymentIcons = {
   Successful: FiCheckCircle,
   Pending: FiClock,
   Failed: FiXCircle,
+};
+export const cardIcons = {
+  TotalCards: FiCreditCard,
+  Active: FiCheckCircle,
+  Frozen: FiClock,
+  Blocked: FiSlash,
 };
