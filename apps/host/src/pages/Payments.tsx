@@ -4,7 +4,7 @@ import PaymentSummaryCard from "../components/common/PaymentSummaryCard";
 import { paymentIcons } from "../constants/icons";
 import PaymentTable, { type Payment } from "../components/common/PaymentTable";
 import PaymentModal, { type PaymentFormData } from "../components/common/PaymentModal";
-
+import { exportToCSV } from "../utils/exportToCSV";
 
 const { Plus } = commonIcons;
 
@@ -125,6 +125,33 @@ function Payments() {
       )
     );
   };
+  const handleExportPayments = () => {
+    const headers = [
+      { key: "transactionId", label: "Transaction ID" },
+      { key: "beneficiary", label: "Beneficiary" },
+      { key: "method", label: "Payment Method" },
+      { key: "date", label: "Date" },
+      { key: "amount", label: "Amount" },
+      { key: "status", label: "Status" },
+      { key: "description", label: "Description" },
+    ] as const;
+
+    const exportData = payments.map((payment) => ({
+      transactionId: payment.transactionId,
+      beneficiary: payment.beneficiary,
+      method: payment.method,
+      date: payment.date,
+      amount: payment.amount,
+      status: payment.status,
+      description: payment.description ?? "",
+    }));
+
+    exportToCSV(
+      exportData,
+      headers,
+      "payment-history.csv"
+    );
+  };
 
   // css styles classes
   const pageClasses = "space-y-6";
@@ -137,7 +164,8 @@ function Payments() {
   const subtitleClasses = "mt-1 text-sm text-slate-500";
 
   const buttonClasses = "flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-700";
-
+  const exportButtonClasses = `flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2  text-sm font-medium text-white transition-colors hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50`;
+  
   return (
     <div className={pageClasses}>
       {/* Page Header */}
@@ -148,11 +176,24 @@ function Payments() {
             Manage your transfers and track payment transactions.
           </p>
         </div>
+        <div className="flex flex-col gap-3 sm:flex-row">
+          <button
+            type="button"
+            onClick={handleExportPayments}
+            className={exportButtonClasses}
+          >
+            Export CSV
+          </button>
 
-        <button type="button" onClick={() => setIsModalOpen(true)} className={buttonClasses}>
-          <Plus size={18} />
-          New Payment
-        </button>
+          <button
+            type="button"
+            onClick={() => setIsModalOpen(true)}
+            className={buttonClasses}
+          >
+            <Plus size={18} />
+            New Payment
+          </button>
+        </div>
       </div>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {paymentSummary.map((item) => (
@@ -175,8 +216,8 @@ function Payments() {
           </p>
         </div>
 
-        <PaymentTable payments={payments}   onStatusChange={handleStatusChange}
-/>
+        <PaymentTable payments={payments} onStatusChange={handleStatusChange}
+        />
       </div>
       <PaymentModal
         isOpen={isModalOpen}

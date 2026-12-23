@@ -10,7 +10,13 @@ import {
   ResponsiveContainer,
 } from "recharts";
 
-const chartData = [
+import type { MonthlyReport } from "../../types/report";
+
+type IncomeExpenseChartProps = {
+  data?: MonthlyReport[];
+};
+
+const defaultChartData: MonthlyReport[] = [
   { month: "Jul", income: 45000, expenses: 22000 },
   { month: "Aug", income: 52000, expenses: 28000 },
   { month: "Sep", income: 48000, expenses: 25000 },
@@ -19,12 +25,16 @@ const chartData = [
   { month: "Dec", income: 65000, expenses: 24500 },
 ];
 
-function IncomeExpenseChart() {
+function IncomeExpenseChart({
+  data = defaultChartData,
+}: IncomeExpenseChartProps) {
   const containerClasses =
     "rounded-xl border border-slate-200 bg-white p-5 shadow-sm";
 
   const titleClasses =
     "mb-5 text-lg font-semibold text-slate-800";
+
+  const chartContainerClasses = "h-80 w-full";
 
   return (
     <div className={containerClasses}>
@@ -32,9 +42,9 @@ function IncomeExpenseChart() {
         Income vs Expenses
       </h2>
 
-      <div className="h-80 w-full">
+      <div className={chartContainerClasses}>
         <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={chartData}>
+          <BarChart data={data}>
             <CartesianGrid strokeDasharray="3 3" />
             <XAxis dataKey="month" />
             <YAxis />
